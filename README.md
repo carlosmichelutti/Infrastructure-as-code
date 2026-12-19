@@ -16,7 +16,7 @@ In the repository, go to **Settings → Secrets and variables → Actions → Se
 
 1. **Checkout Repository** checks out the repository on an `ubuntu-latest` runner.
 2. **Install Terraform** uses `hashicorp/setup-terraform` to install Terraform CLI 1.15.5 and add it to the runner's `PATH`.
-3. **Set up AWS CLI** uses the two AWS secrets to configure credentials for `us-east-1`.
+3. **Set up AWS CLI** uses the two AWS secrets to configure credentials for `us-east-2`.
 4. **Extract Bucket Name from Issue** uses the entire issue title as `BUCKET_NAME` and writes it to `GITHUB_ENV` for the next step.
 5. **Run Terraform** changes into `terraform/s3-bucket/`, runs `terraform init`, and runs `terraform apply -auto-approve` with the issue title as the `bucket_name` variable. State storage follows the backend configuration of the module at that path.
 6. **Add comment** runs `gh issue comment` after a successful apply and posts `The S3 bucket has been created! 🎉` on the triggering issue.
